@@ -17,6 +17,7 @@
          border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:calc(100% - 90px)}
   #panel b{display:block;margin-bottom:4px}
   #panel label{display:flex;align-items:center;gap:8px;margin:4px 0}
+  #panel label.off{opacity:.4}
   #panel input[type=range]{width:120px}
   #msg{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));
        background:rgba(0,0,0,.8);color:#fff;padding:8px 12px;border-radius:10px;display:none;max-width:85%;text-align:center}
@@ -34,7 +35,7 @@
   <b>WCL Job Map</b>
   <label><input type="checkbox" id="shOn" checked> Plan sheets</label>
   <label>Fade <input type="range" id="op" min="0" max="100" value="90"></label>
-  <label><input type="checkbox" id="aeOn" checked> Drone aerials</label>
+  <label id="aeLbl"><input type="checkbox" id="aeOn" checked> Drone aerials</label>
 </div>
 <button class="btn" id="me" title="Where am I">&#10148;</button>
 <div id="msg"></div>
@@ -69,6 +70,13 @@ op.oninput = () => sheetLayers.forEach(l => l.setOpacity(op.value / 100));
 shOn.onchange = showSheets;
 map.on('moveend', showSheets);
 aeOn.onchange = () => aerialLayers.forEach(l => aeOn.checked ? l.addTo(map) : l.remove());
+// No drone aerial in or near the view: the Drone aerials box is greyed out.
+const aerialAreas = AERIALS.map(a => L.latLngBounds(box(a))), aeLbl = document.getElementById('aeLbl');
+function greyAerials() {
+  const none = !aerialAreas.some(b => map.getBounds().pad(0.5).intersects(b));
+  aeOn.disabled = none; aeLbl.classList.toggle('off', none);
+}
+map.on('moveend', greyAerials);
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const markers = {};
