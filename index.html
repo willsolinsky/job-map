@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Job Map test - College Park</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<style>
+  html,body{margin:0;height:100%;font:15px/1.4 -apple-system,system-ui,Segoe UI,sans-serif}
+  #map{position:absolute;inset:0;background:#222}
+  .btn{position:absolute;z-index:1000;right:12px;width:52px;height:52px;border-radius:26px;border:0;
+       background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);font-size:24px;display:grid;place-items:center;cursor:pointer}
+  #me{bottom:calc(28px + env(safe-area-inset-bottom))}
+  #me.on{background:#0a84ff;color:#fff}
+  #panel{position:absolute;z-index:1000;left:10px;top:calc(10px + env(safe-area-inset-top));background:rgba(255,255,255,.95);
+         border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:calc(100% - 90px)}
+  #panel b{display:block;margin-bottom:4px}
+  #panel label{display:flex;align-items:center;gap:8px;margin:4px 0}
+  #panel input[type=range]{width:120px}
+  #msg{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));
+       background:rgba(0,0,0,.8);color:#fff;padding:8px 12px;border-radius:10px;display:none;max-width:85%;text-align:center}
+  .dot{width:18px;height:18px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 6px rgba(0,0,0,.5);box-sizing:border-box}
+  .cone{position:absolute;left:-21px;top:-21px;width:60px;height:60px;pointer-events:none}
+  .pin{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.6);box-sizing:border-box}
+  .lbl{background:rgba(0,0,0,.65);color:#fff;border:0;box-shadow:none;font-weight:600}
+  .lbl:before{display:none}
+  .leaflet-popup-content a{display:inline-block;margin:6px 10px 0 0;font-weight:600}
+</style>
+</head>
+<body>
+<div id="map"></div>
+<div id="panel">
+  <b>College Park (test)</b>
+  <label><input type="checkbox" id="shOn" checked> Plan sheets</label>
+  <label>Fade <input type="range" id="op" min="0" max="100" value="70"></label>
+</div>
+<button class="btn" id="me" title="Where am I">&#10148;</button>
+<div id="msg"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+{
+const JOBS = [
+  {co:'BRM', num:'11-2511', name:'College Park Perimeter', lat:38.792899, lon:-121.203326, color:'#111',
+   links:[['Apple Maps','https://maps.apple.com/place?coordinate=38.792899,-121.203326&name=11-2511%20College%20Park%20Perimeter'],
+          ['360 (12/06)','https://claude.ai/artifact/SEND7tvT32CzeF4K3dboyR']]},
+  {co:'WCL', num:'6-2561', name:'College Park Site A V1', lat:38.793206, lon:-121.203796, color:'#0a5cff',
+   links:[['Apple Maps','https://maps.apple.com/place?coordinate=38.793206,-121.203796&name=6-2561%20College%20Park%20Site%20A%20V1'],
+          ['360 (12/06)','https://claude.ai/artifact/SEND7tvT32CzeF4K3dboyR']]}
+];
+// Sheet corners copied from the Google Earth Pro overlays on C1 (placed Nov 12, 2026).
+const SHEETS = [
+  {name:'11-2511 wall takeoff', img:'EH_11-2511.png', n:38.7970466, s:38.7891734, e:-121.1995842, w:-121.2071294},
+  {name:'11-2511 Site C1 side yards', img:'EH_11-2511_sy.png', n:38.7873039, s:38.7843719, e:-121.2102369, w:-121.2158561}
+];
+
+const map = L.map('map', {zoomControl:false, maxZoom:21}).setView([38.7915, -121.2060], 16);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
+  {maxNativeZoom:19, maxZoom:21, attribution:'Imagery &copy; Esri'}).addTo(map);
+L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
+  {maxNativeZoom:19, maxZoom:21, opacity:.8}).addTo(map);
+
+const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, [[s.s, s.w], [s.n, s.e]], {opacity:.7}).addTo(map));
+const op = document.getElementById('op'), shOn = document.getElementById('shOn');
+op.oninput = () => sheetLayers.forEach(l => l.setOpacity(op.value / 100));
+shOn.onchange = () => sheetLayers.forEach(l => shOn.checked ? l.addTo(map) : l.remove());
+
+const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+JOBS.forEach(j => {
+  const icon = L.divIcon({className:'', html:`<div class="pin" style="background:${j.color}"></div>`, iconSize:[16,16], iconAnchor:[8,8]});
+  L.marker([j.lat, j.lon], {icon})
+    .bindTooltip(`${esc(j.co)} ${esc(j.num)}`, {permanent:true, direction:'right', offset:[10,0], className:'lbl'})
+    .bindPopup(`<b>${esc(j.co)} ${esc(j.num)}</b><br>${esc(j.name)}<br>` +
+      j.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(''))
+    .addTo(map);
+});
+
+// ---- Where am I: blue dot, accuracy ring, heading cone ----
+const msgEl = document.getElementById('msg'), meBtn = document.getElementById('me');
+let watchId = null, dot = null, ring = null, follow = true, heading = null, firstFix = true;
+const say = (t, ms = 4000) => { msgEl.textContent = t; msgEl.style.display = 'block'; clearTimeout(say.t); say.t = setTimeout(() => msgEl.style.display = 'none', ms); };
+const coneSvg = () => heading == null ? '' :
+  `<svg class="cone" viewBox="0 0 60 60" style="transform:rotate(${heading}deg)"><path d="M30 30 L18 2 A30 30 0 0 1 42 2 Z" fill="#0a84ff" fill-opacity=".35"/></svg>`;
+const dotIcon = () => L.divIcon({className:'', html:`<div style="position:relative">${coneSvg()}<div class="dot"></div></div>`, iconSize:[18,18], iconAnchor:[9,9]});
+
+function onPos(p) {
+  const ll = [p.coords.latitude, p.coords.longitude];
+  if (!dot) { dot = L.marker(ll, {icon:dotIcon(), interactive:false, zIndexOffset:1000}).addTo(map);
+              ring = L.circle(ll, {radius:p.coords.accuracy, color:'#0a84ff', weight:1, fillOpacity:.12, interactive:false}).addTo(map); }
+  else { dot.setLatLng(ll); ring.setLatLng(ll).setRadius(p.coords.accuracy); }
+  if (firstFix) { map.setView(ll, Math.max(map.getZoom(), 17)); firstFix = false; }
+  else if (follow) map.panTo(ll, {animate:true});
+}
+function onErr(e) {
+  say(e.code === 1 ? 'Location is blocked. Allow location for this page in Settings > Safari (or the browser) and try again.'
+                   : 'Could not get your location yet.', 6000);
+}
+function onTurn(ev) {
+  const h = ev.webkitCompassHeading != null ? ev.webkitCompassHeading : (ev.absolute && ev.alpha != null ? 360 - ev.alpha : null);
+  if (h == null) return; heading = Math.round(h); if (dot) dot.setIcon(dotIcon());
+}
+meBtn.onclick = async () => {
+  if (!('geolocation' in navigator)) return say('This browser has no location.');
+  if (watchId == null) {
+    try { if (window.DeviceOrientationEvent && DeviceOrientationEvent.requestPermission) await DeviceOrientationEvent.requestPermission(); } catch (e) {}
+    addEventListener('deviceorientationabsolute', onTurn); addEventListener('deviceorientation', onTurn);
+    watchId = navigator.geolocation.watchPosition(onPos, onErr, {enableHighAccuracy:true, maximumAge:2000, timeout:20000});
+    meBtn.classList.add('on'); follow = true; firstFix = true; say('Finding you...', 2000);
+  } else if (!follow && dot) { follow = true; map.panTo(dot.getLatLng()); say('Following you', 1500); }
+  else { navigator.geolocation.clearWatch(watchId); watchId = null; meBtn.classList.remove('on');
+         dot && dot.remove(); ring && ring.remove(); dot = ring = null; heading = null; }
+};
+map.on('dragstart', () => { follow = false; });
+}
+</script>
+</body>
+</html>
