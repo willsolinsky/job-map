@@ -1,13 +1,43 @@
 [
  {
   "co": "BRM",
-  "job": "11-2511",
-  "name": "wall takeoff",
-  "img": "EH_11-2511.png?v=3",
-  "n": 38.7970466,
-  "s": 38.7891734,
-  "e": -121.1995842,
-  "w": -121.2071294
+  "job": "0-2203",
+  "name": "Lakes at Antelope Unit 1",
+  "img": "sheets/BRM-0-2203-Lakes-at-Antelope-Unit-1.webp",
+  "n": 38.7139043,
+  "s": 38.7079057,
+  "e": -121.3709176,
+  "w": -121.3891814
+ },
+ {
+  "co": "BRM",
+  "job": "0-2221",
+  "name": "Penryn Estates",
+  "img": "sheets/BRM-0-2221-Penryn-Estates.webp",
+  "n": 38.8378437,
+  "s": 38.8363149,
+  "e": -121.1664408,
+  "w": -121.1691018
+ },
+ {
+  "co": "BRM",
+  "job": "0-2699-4",
+  "name": "Placer One V20 PG&E Walls",
+  "img": "sheets/BRM-0-2699-4-Placer-One-V20-PG-E-Walls.webp",
+  "n": 38.8142824,
+  "s": 38.8123886,
+  "e": -121.3497364,
+  "w": -121.3531504
+ },
+ {
+  "co": "BRM",
+  "job": "1-2402",
+  "name": "Sky View",
+  "img": "sheets/BRM-1-2402-Sky-View.webp",
+  "n": 38.8496014,
+  "s": 38.8375134,
+  "e": -121.2280949,
+  "w": -121.2326599
  },
  {
   "co": "BRM",
@@ -18,5 +48,585 @@
   "s": 38.7843719,
   "e": -121.2102369,
   "w": -121.2158561
+ },
+ {
+  "co": "BRM",
+  "job": "11-2511",
+  "name": "wall takeoff",
+  "img": "EH_11-2511.png?v=3",
+  "n": 38.7970466,
+  "s": 38.7891734,
+  "e": -121.1995842,
+  "w": -121.2071294
+ },
+ {
+  "co": "BRM",
+  "job": "14-2314",
+  "name": "Carson Creek Village 11A",
+  "img": "sheets/BRM-14-2314-Carson-Creek-Village-11A.webp",
+  "n": 38.6195011,
+  "s": 38.6087401,
+  "e": -121.0583697,
+  "w": -121.0661671
+ },
+ {
+  "co": "BRM",
+  "job": "14-2414",
+  "name": "VEC 2 & GC 2&3",
+  "img": "sheets/BRM-14-2414-VEC-2-GC-2-3.webp",
+  "n": 38.4892519,
+  "s": 38.4837851,
+  "e": -121.3688875,
+  "w": -121.3792897
+ },
+ {
+  "co": "BRM",
+  "job": "17-2271",
+  "name": "The Terraces at Stanford Ranch II",
+  "img": "sheets/BRM-17-2271-The-Terraces-at-Stanford-Ranch-II.webp",
+  "n": 38.7948891,
+  "s": 38.7922141,
+  "e": -121.2648153,
+  "w": -121.2680593
+ },
+ {
+  "co": "BRM",
+  "job": "17-2517",
+  "name": "The Harper",
+  "img": "sheets/BRM-17-2517-The-Harper.webp",
+  "n": 38.812459,
+  "s": 38.8101378,
+  "e": -121.2937611,
+  "w": -121.2962567
+ },
+ {
+  "co": "BRM",
+  "job": "18-2218",
+  "name": "Delta Shores West",
+  "img": "sheets/BRM-18-2218-Delta-Shores-West.webp",
+  "n": 38.4660758,
+  "s": 38.4576402,
+  "e": -121.4943824,
+  "w": -121.502075
+ },
+ {
+  "co": "BRM",
+  "job": "2-2502",
+  "name": "Madeira Ranch (Esplanade West)",
+  "img": "sheets/BRM-2-2502-Madeira-Ranch-Esplanade-West.webp",
+  "n": 38.394698,
+  "s": 38.386424,
+  "e": -121.3802834,
+  "w": -121.3907962
+ },
+ {
+  "co": "BRM",
+  "job": "2-2503",
+  "name": "Florin Vineyards",
+  "img": "sheets/BRM-2-2503-Florin-Vineyards.webp",
+  "n": 38.503597,
+  "s": 38.4984214,
+  "e": -121.3714762,
+  "w": -121.3798022
+ },
+ {
+  "co": "BRM",
+  "job": "23-2301",
+  "name": "Orchard Grove",
+  "img": "sheets/BRM-23-2301-Orchard-Grove.webp",
+  "n": 37.952531,
+  "s": 37.9504432,
+  "e": -121.6999881,
+  "w": -121.7088925
+ },
+ {
+  "co": "BRM",
+  "job": "23-2501",
+  "name": "Abigail Place",
+  "img": "sheets/BRM-23-2501-Abigail-Place.webp",
+  "n": 37.9368268,
+  "s": 37.9353298,
+  "e": -122.0404338,
+  "w": -122.0423824
+ },
+ {
+  "co": "BRM",
+  "job": "23-2502",
+  "name": "Orchard Grove 2",
+  "img": "sheets/BRM-23-2502-Orchard-Grove-2.webp",
+  "n": 37.9538084,
+  "s": 37.951336,
+  "e": -121.7015235,
+  "w": -121.7063793
+ },
+ {
+  "co": "BRM",
+  "job": "24-2324",
+  "name": "Harter Estates",
+  "img": "sheets/BRM-24-2324-Harter-Estates.webp",
+  "n": 39.1519857,
+  "s": 39.1439587,
+  "e": -121.6538727,
+  "w": -121.6596735
+ },
+ {
+  "co": "BRM",
+  "job": "24-2524",
+  "name": "Skylar - San Juan Road",
+  "img": "sheets/BRM-24-2524-Skylar---San-Juan-Road.webp",
+  "n": 38.6297443,
+  "s": 38.6276277,
+  "e": -121.4813281,
+  "w": -121.4839621
+ },
+ {
+  "co": "BRM",
+  "job": "26-2526",
+  "name": "Sky View Lift Station",
+  "img": "sheets/BRM-26-2526-Sky-View-Lift-Station.webp",
+  "n": 38.8419628,
+  "s": 38.8414298,
+  "e": -121.2295598,
+  "w": -121.2305758
+ },
+ {
+  "co": "BRM",
+  "job": "27-2427",
+  "name": "Creekview Ph4",
+  "img": "sheets/BRM-27-2427-Creekview-Ph4.webp",
+  "n": 38.8059587,
+  "s": 38.8012385,
+  "e": -121.3768,
+  "w": -121.385956
+ },
+ {
+  "co": "BRM",
+  "job": "28-2428",
+  "name": "Walerga Road Sound Wall",
+  "img": "sheets/BRM-28-2428-Walerga-Road-Sound-Wall.webp",
+  "n": 38.7266809,
+  "s": 38.7252675,
+  "e": -121.3641947,
+  "w": -121.3647651
+ },
+ {
+  "co": "BRM",
+  "job": "29-2429",
+  "name": "Arbor Ranch Ph1",
+  "img": "sheets/BRM-29-2429-Arbor-Ranch-Ph1.webp",
+  "n": 38.3856484,
+  "s": 38.3792938,
+  "e": -121.4006035,
+  "w": -121.4110675
+ },
+ {
+  "co": "BRM",
+  "job": "29-2430",
+  "name": "Panhandle South Natomas",
+  "img": "sheets/BRM-29-2430-Panhandle-South-Natomas.webp",
+  "n": 38.6676216,
+  "s": 38.6584176,
+  "e": -121.4828915,
+  "w": -121.5008699
+ },
+ {
+  "co": "BRM",
+  "job": "29-2529",
+  "name": "Crestview at Mountain House",
+  "img": "sheets/BRM-29-2529-Crestview-at-Mountain-House.webp",
+  "n": 37.7883496,
+  "s": 37.7825318,
+  "e": -121.5352282,
+  "w": -121.5425778
+ },
+ {
+  "co": "BRM",
+  "job": "30-2430",
+  "name": "Bickford Ranch LDR-03 SSPS",
+  "img": "sheets/BRM-30-2430-Bickford-Ranch-LDR-03-SSPS.webp",
+  "n": 38.8656063,
+  "s": 38.8651021,
+  "e": -121.2211157,
+  "w": -121.2218967
+ },
+ {
+  "co": "BRM",
+  "job": "30-2431",
+  "name": "Bickford Ranch LDR-04 SSPS",
+  "img": "sheets/BRM-30-2431-Bickford-Ranch-LDR-04-SSPS.webp",
+  "n": 38.8733617,
+  "s": 38.8728443,
+  "e": -121.2245619,
+  "w": -121.2251459
+ },
+ {
+  "co": "BRM",
+  "job": "30-2532",
+  "name": "Bickford Ranch LDR-08 SSPS",
+  "img": "sheets/BRM-30-2532-Bickford-Ranch-LDR-08-SSPS.webp",
+  "n": 38.8786023,
+  "s": 38.8780507,
+  "e": -121.2089347,
+  "w": -121.2097185
+ },
+ {
+  "co": "BRM",
+  "job": "30-2533",
+  "name": "Bickford Ranch LDR-05 SSPS",
+  "img": "sheets/BRM-30-2533-Bickford-Ranch-LDR-05-SSPS.webp",
+  "n": 38.8737576,
+  "s": 38.8731458,
+  "e": -121.2181581,
+  "w": -121.2188731
+ },
+ {
+  "co": "BRM",
+  "job": "31-2431",
+  "name": "Placer One Ph 1A BB",
+  "img": "sheets/BRM-31-2431-Placer-One-Ph-1A-BB.webp",
+  "n": 38.8221447,
+  "s": 38.8023083,
+  "e": -121.3188828,
+  "w": -121.3568136
+ },
+ {
+  "co": "BRM",
+  "job": "31-2531",
+  "name": "Placer One Ph 1B BB Foothills Blvd at Destination Dr",
+  "img": "sheets/BRM-31-2531-Placer-One-Ph-1B-BB-Foothills-Blvd-at-Destination-Dr.webp",
+  "n": 38.8164457,
+  "s": 38.8140015,
+  "e": -121.3205647,
+  "w": -121.3221873
+ },
+ {
+  "co": "BRM",
+  "job": "31-2531",
+  "name": "Placer One Ph 1B BB Foothills Blvd at Momentum Dr",
+  "img": "sheets/BRM-31-2531-Placer-One-Ph-1B-BB-Foothills-Blvd-at-Momentum-Dr.webp",
+  "n": 38.8144351,
+  "s": 38.8119695,
+  "e": -121.3189521,
+  "w": -121.3215415
+ },
+ {
+  "co": "BRM",
+  "job": "31-2531",
+  "name": "Placer One Ph 1B BB Momentum Dr at D St",
+  "img": "sheets/BRM-31-2531-Placer-One-Ph-1B-BB-Momentum-Dr-at-D-St.webp",
+  "n": 38.8123163,
+  "s": 38.8116453,
+  "e": -121.3253717,
+  "w": -121.3276929
+ },
+ {
+  "co": "BRM",
+  "job": "31-2531",
+  "name": "Placer One Ph 1B BB retaining wall",
+  "img": "sheets/BRM-31-2531-Placer-One-Ph-1B-BB-retaining-wall.webp",
+  "n": 38.8125143,
+  "s": 38.8118543,
+  "e": -121.3270088,
+  "w": -121.3277768
+ },
+ {
+  "co": "BRM",
+  "job": "31-2631",
+  "name": "Placer One Ph 1C BB Foothills Blvd",
+  "img": "sheets/BRM-31-2631-Placer-One-Ph-1C-BB-Foothills-Blvd.webp",
+  "n": 38.8164178,
+  "s": 38.813915,
+  "e": -121.3206616,
+  "w": -121.3221028
+ },
+ {
+  "co": "BRM",
+  "job": "31-2631",
+  "name": "Placer One Ph 1C BB Sunset Blvd",
+  "img": "sheets/BRM-31-2631-Placer-One-Ph-1C-BB-Sunset-Blvd.webp",
+  "n": 38.8177505,
+  "s": 38.8170989,
+  "e": -121.3165298,
+  "w": -121.3195946
+ },
+ {
+  "co": "BRM",
+  "job": "34-2434",
+  "name": "Mountain House B678",
+  "img": "sheets/BRM-34-2434-Mountain-House-B678.webp",
+  "n": 37.7576637,
+  "s": 37.7508207,
+  "e": -121.5330918,
+  "w": -121.5417802
+ },
+ {
+  "co": "BRM",
+  "job": "34-2634",
+  "name": "Peery Wildwood Ph2",
+  "img": "sheets/BRM-34-2634-Peery-Wildwood-Ph2.webp",
+  "n": 38.8903453,
+  "s": 38.8859857,
+  "e": -121.3301127,
+  "w": -121.3358217
+ },
+ {
+  "co": "BRM",
+  "job": "35-2435",
+  "name": "LASP Storage Tank & Booster Pump Station",
+  "img": "sheets/BRM-35-2435-LASP-Storage-Tank-Booster-Pump-Station.webp",
+  "n": 38.7639507,
+  "s": 38.7627451,
+  "e": -121.5103113,
+  "w": -121.5116089
+ },
+ {
+  "co": "BRM",
+  "job": "35-2630",
+  "name": "Patterson WQCF Ph 3A Expansion",
+  "img": "sheets/BRM-35-2630-Patterson-WQCF-Ph-3A-Expansion.webp",
+  "n": 37.5006109,
+  "s": 37.4942581,
+  "e": -121.0858485,
+  "w": -121.0947705
+ },
+ {
+  "co": "BRM",
+  "job": "37-2537",
+  "name": "Homestead Village 12,14,15",
+  "img": "sheets/BRM-37-2537-Homestead-Village-12-14-15.webp",
+  "n": 38.4457276,
+  "s": 38.4394814,
+  "e": -121.8388282,
+  "w": -121.8456104
+ },
+ {
+  "co": "BRM",
+  "job": "37-2637",
+  "name": "Homestead Ph4 Village 13",
+  "img": "sheets/BRM-37-2637-Homestead-Ph4-Village-13.webp",
+  "n": 38.4433941,
+  "s": 38.4414001,
+  "e": -121.8452218,
+  "w": -121.8490098
+ },
+ {
+  "co": "BRM",
+  "job": "37-2639",
+  "name": "Stone Beetland LDR-1",
+  "img": "sheets/BRM-37-2639-Stone-Beetland-LDR-1.webp",
+  "n": 38.4668109,
+  "s": 38.4640925,
+  "e": -121.4732026,
+  "w": -121.4778298
+ },
+ {
+  "co": "BRM",
+  "job": "4-2243",
+  "name": "The Park at Granite Bay",
+  "img": "sheets/BRM-4-2243-The-Park-at-Granite-Bay.webp",
+  "n": 38.7270208,
+  "s": 38.7247752,
+  "e": -121.2258513,
+  "w": -121.2307695
+ },
+ {
+  "co": "BRM",
+  "job": "4-2540",
+  "name": "PV Property 2",
+  "img": "sheets/BRM-4-2540-PV-Property-2.webp",
+  "n": 38.7438593,
+  "s": 38.7364635,
+  "e": -121.3732751,
+  "w": -121.3843491
+ },
+ {
+  "co": "BRM",
+  "job": "40-2540",
+  "name": "Sage Glen",
+  "img": "sheets/BRM-40-2540-Sage-Glen.webp",
+  "n": 38.4527208,
+  "s": 38.4487508,
+  "e": -121.3793504,
+  "w": -121.3827332
+ },
+ {
+  "co": "BRM",
+  "job": "41-2641",
+  "name": "Sycamore Ranch II",
+  "img": "sheets/BRM-41-2641-Sycamore-Ranch-II.webp",
+  "n": 39.1657697,
+  "s": 39.1643893,
+  "e": -121.6355397,
+  "w": -121.6394489
+ },
+ {
+  "co": "BRM",
+  "job": "43-2643",
+  "name": "Machado Ranch Unit 3 walls (rough markup)",
+  "img": "sheets/BRM-43-2643-Machado-Ranch-Unit-3-walls-rough-markup.webp",
+  "n": 37.7720745,
+  "s": 37.7688875,
+  "e": -121.2545891,
+  "w": -121.2594081
+ },
+ {
+  "co": "BRM",
+  "job": "43-2643",
+  "name": "Machado Ranch Unit 4 walls (rough markup)",
+  "img": "sheets/BRM-43-2643-Machado-Ranch-Unit-4-walls-rough-markup.webp",
+  "n": 37.7720919,
+  "s": 37.7695669,
+  "e": -121.2518455,
+  "w": -121.2546207
+ },
+ {
+  "co": "BRM",
+  "job": "43-2643",
+  "name": "Machado Ranch Unit 5 walls (rough markup)",
+  "img": "sheets/BRM-43-2643-Machado-Ranch-Unit-5-walls-rough-markup.webp",
+  "n": 37.7718655,
+  "s": 37.7696001,
+  "e": -121.2586157,
+  "w": -121.2614221
+ },
+ {
+  "co": "BRM",
+  "job": "6-2461",
+  "name": "Machado Ranch Unit 1",
+  "img": "sheets/BRM-6-2461-Machado-Ranch-Unit-1.webp",
+  "n": 37.7759543,
+  "s": 37.7714717,
+  "e": -121.2563907,
+  "w": -121.2617731
+ },
+ {
+  "co": "BRM",
+  "job": "6-2462",
+  "name": "Hanson Lane",
+  "img": "sheets/BRM-6-2462-Hanson-Lane.webp",
+  "n": 37.9633263,
+  "s": 37.9573743,
+  "e": -121.6875832,
+  "w": -121.6926168
+ },
+ {
+  "co": "BRM",
+  "job": "6-2463",
+  "name": "Panhandle 105 Ph1",
+  "img": "sheets/BRM-6-2463-Panhandle-105-Ph1.webp",
+  "n": 38.6745785,
+  "s": 38.6681483,
+  "e": -121.488603,
+  "w": -121.4937108
+ },
+ {
+  "co": "BRM",
+  "job": "6-2561",
+  "name": "Machado Ranch Unit 2",
+  "img": "sheets/BRM-6-2561-Machado-Ranch-Unit-2.webp",
+  "n": 37.775775,
+  "s": 37.7719222,
+  "e": -121.251811,
+  "w": -121.257705
+ },
+ {
+  "co": "BRM",
+  "job": "6-2562",
+  "name": "North Vineyard Greens",
+  "img": "sheets/BRM-6-2562-North-Vineyard-Greens.webp",
+  "n": 38.4844115,
+  "s": 38.4813363,
+  "e": -121.3543696,
+  "w": -121.3582722
+ },
+ {
+  "co": "BRM",
+  "job": "6-2661",
+  "name": "Panhandle 105 Ph2",
+  "img": "sheets/BRM-6-2661-Panhandle-105-Ph2.webp",
+  "n": 38.6726738,
+  "s": 38.6688516,
+  "e": -121.4810389,
+  "w": -121.4885633
+ },
+ {
+  "co": "BRM",
+  "job": "BR250609",
+  "name": "Panhandle 105 Ph3",
+  "img": "sheets/BRM-BR250609-Panhandle-105-Ph3.webp",
+  "n": 38.6748667,
+  "s": 38.6704259,
+  "e": -121.4825573,
+  "w": -121.4903065
+ },
+ {
+  "co": "BRM",
+  "job": "BR250801",
+  "name": "4790 Norwood Ave",
+  "img": "sheets/BRM-BR250801-4790-Norwood-Ave.webp",
+  "n": 38.6551663,
+  "s": 38.6528101,
+  "e": -121.4557985,
+  "w": -121.4570551
+ },
+ {
+  "co": "BRM",
+  "job": "BR260104",
+  "name": "Dunisch Property",
+  "img": "sheets/BRM-BR260104-Dunisch-Property.webp",
+  "n": 38.4279344,
+  "s": 38.422401,
+  "e": -121.3973076,
+  "w": -121.4043418
+ },
+ {
+  "co": "BRM",
+  "job": "BR260201",
+  "name": "SUD-B Sewer Lift Station",
+  "img": "sheets/BRM-BR260201-SUD-B-Sewer-Lift-Station.webp",
+  "n": 38.886475,
+  "s": 38.8862932,
+  "e": -121.3354791,
+  "w": -121.3358743
+ },
+ {
+  "co": "BRM",
+  "job": "BR260203",
+  "name": "The Ranch Ph1",
+  "img": "sheets/BRM-BR260203-The-Ranch-Ph1.webp",
+  "n": 38.74436,
+  "s": 38.7404856,
+  "e": -121.3205507,
+  "w": -121.3277963
+ },
+ {
+  "co": "WCL",
+  "job": "0-2602",
+  "name": "Auburn Ravine Estates - Structures utility plan C6",
+  "img": "sheets/WCL-0-2602-Auburn-Ravine-Estates---Structures-utility-plan-C6.webp",
+  "n": 38.8977477,
+  "s": 38.8940499,
+  "e": -121.274592,
+  "w": -121.2801636
+ },
+ {
+  "co": "WCL",
+  "job": "0-2622",
+  "name": "Oakleaf Estates & Structures",
+  "img": "sheets/WCL-0-2622-Oakleaf-Estates-Structures.webp",
+  "n": 38.755032,
+  "s": 38.7513912,
+  "e": -121.3013883,
+  "w": -121.3029041
+ },
+ {
+  "co": "WCL",
+  "job": "0-2622",
+  "name": "Oakleaf Estates & Structures access road",
+  "img": "sheets/WCL-0-2622-Oakleaf-Estates-Structures-access-road.webp",
+  "n": 38.7555526,
+  "s": 38.7547396,
+  "e": -121.3022173,
+  "w": -121.3024931
  }
 ]
