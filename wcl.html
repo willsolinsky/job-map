@@ -27,6 +27,9 @@
   .lbl{background:rgba(0,0,0,.65);color:#fff;border:0;box-shadow:none;font-weight:600}
   .lbl:before{display:none}
   .leaflet-popup-content a{display:inline-block;margin:6px 10px 0 0;font-weight:600}
+  .tg{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px}
+  .tg input{width:20px;height:20px;margin:0}
+  .lbl{cursor:pointer}
 </style>
 </head>
 <body>
@@ -53,15 +56,18 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/Worl
   {maxNativeZoom:19, maxZoom:21, opacity:.8}).addTo(map);
 
 const box = s => [[s.s, s.w], [s.n, s.e]];
-const aerialLayers = AERIALS.map(a => L.imageOverlay(a.img, box(a), {opacity:1}).addTo(map));
+// Tapping a sheet or an aerial opens its job, like tapping the pin.
+const aerialLayers = AERIALS.map(a => L.imageOverlay(a.img, box(a), {opacity:1, interactive:true}).on('click', () => pick(a.job)));
 // Sheets load only near the view (zoom 13 and in), so a phone never pulls every job's sheet at once.
-const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, box(s), {opacity:.9}));
+const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, box(s), {opacity:.9, interactive:true}).on('click', () => pick(s.job)));
+// One job's sheet or aerial turned off from its pin's card stays off until turned back on there.
+const hideSheet = new Set(), hideAerial = new Set();
 const sheetAreas = SHEETS.map(s => L.latLngBounds(box(s)));
 const op = document.getElementById('op'), shOn = document.getElementById('shOn'), aeOn = document.getElementById('aeOn');
 function showSheets() {
   const view = map.getBounds().pad(0.5), near = map.getZoom() >= 13;
   sheetLayers.forEach((l, i) => {
-    const want = shOn.checked && near && view.intersects(sheetAreas[i]);
+    const want = shOn.checked && !hideSheet.has(i) && near && view.intersects(sheetAreas[i]);
     if (want && !map.hasLayer(l)) l.setOpacity(op.value / 100).addTo(map);
     else if (!want && map.hasLayer(l)) l.remove();
   });
@@ -69,7 +75,14 @@ function showSheets() {
 op.oninput = () => sheetLayers.forEach(l => l.setOpacity(op.value / 100));
 shOn.onchange = showSheets;
 map.on('moveend', showSheets);
-aeOn.onchange = () => aerialLayers.forEach(l => aeOn.checked ? l.addTo(map) : l.remove());
+function showAerials() {
+  aerialLayers.forEach((l, i) => {
+    const want = aeOn.checked && !hideAerial.has(i);
+    if (want && !map.hasLayer(l)) l.addTo(map); else if (!want && map.hasLayer(l)) l.remove();
+  });
+}
+aeOn.onchange = showAerials;
+showAerials();
 // No drone aerial in or near the view: the Drone aerials box is greyed out.
 const aerialAreas = AERIALS.map(a => L.latLngBounds(box(a))), aeLbl = document.getElementById('aeLbl');
 function greyAerials() {
@@ -79,14 +92,44 @@ function greyAerials() {
 map.on('moveend', greyAerials);
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// A job's card: its links, then an on/off box for each of its plan sheets and its drone aerial.
+function card(j) {
+  const el = document.createElement('div');
+  el.innerHTML = `<b>${esc(DATA.co)} ${esc(j.num)}</b><br>${esc(j.name)}<br>` +
+    j.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join('');
+  const box1 = (text, on, set) => {
+    const lab = document.createElement('label'), cb = document.createElement('input');
+    lab.className = 'tg'; cb.type = 'checkbox'; cb.checked = on;
+    cb.onchange = () => set(cb.checked);
+    lab.append(cb, text); el.append(lab);
+  };
+  const mine = SHEETS.map((s, i) => [s, i]).filter(([s]) => s.job === j.num);
+  mine.forEach(([s, i]) => box1(mine.length > 1 ? 'Plan sheet: ' + s.name : 'Plan sheet', !hideSheet.has(i), on => {
+    on ? hideSheet.delete(i) : hideSheet.add(i);
+    if (on && !shOn.checked) shOn.checked = true;
+    showSheets();
+  }));
+  AERIALS.forEach((a, i) => { if (a.job === j.num) box1('Drone aerial ' + a.date, !hideAerial.has(i), on => {
+    on ? hideAerial.delete(i) : hideAerial.add(i);
+    if (on && !aeOn.checked) aeOn.checked = true;
+    showAerials();
+  }); });
+  return el;
+}
+// Tapping a pin, its job number or its sheet jumps to that job and opens its card.
+function pick(num) {
+  if (location.hash.slice(1) !== encodeURIComponent(num)) history.replaceState(null, '', '#' + encodeURIComponent(num));
+  go();
+}
 const markers = {};
 JOBS.forEach(j => {
   const icon = L.divIcon({className:'', html:`<div class="pin" style="background:${DATA.color}"></div>`, iconSize:[16,16], iconAnchor:[8,8]});
-  markers[j.num] = L.marker([j.lat, j.lon], {icon})
-    .bindTooltip(esc(j.num), {permanent:true, direction:'right', offset:[10,0], className:'lbl'})
-    .bindPopup(`<b>${esc(DATA.co)} ${esc(j.num)}</b><br>${esc(j.name)}<br>` +
-      j.links.map(([t,u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(''))
+  const m = markers[j.num] = L.marker([j.lat, j.lon], {icon})
+    .bindTooltip(esc(j.num), {permanent:true, direction:'right', offset:[10,0], className:'lbl', interactive:true})
+    .bindPopup(() => card(j), {autoPan:false})
+    .on('click', () => pick(j.num))
     .addTo(map);
+  m.getTooltip().on('click', () => pick(j.num));
 });
 
 // #<job #> opens that job: its plan sheets framed when it has any, else its pin.
