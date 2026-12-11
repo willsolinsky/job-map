@@ -36,9 +36,7 @@
 <div id="map"></div>
 <div id="panel">
   <b>BRM Job Map</b>
-  <label><input type="checkbox" id="shOn" checked> Plan sheets</label>
   <label>Fade <input type="range" id="op" min="0" max="100" value="90"></label>
-  <label id="aeLbl"><input type="checkbox" id="aeOn" checked> Drone aerials</label>
 </div>
 <button class="btn" id="me" title="Where am I">&#10148;</button>
 <div id="msg"></div>
@@ -60,36 +58,29 @@ const box = s => [[s.s, s.w], [s.n, s.e]];
 const aerialLayers = AERIALS.map(a => L.imageOverlay(a.img, box(a), {opacity:1, interactive:true}).on('click', () => pick(a.job)));
 // Sheets load only near the view (zoom 13 and in), so a phone never pulls every job's sheet at once.
 const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, box(s), {opacity:.9, interactive:true}).on('click', () => pick(s.job)));
-// One job's sheet or aerial turned off from its pin's card stays off until turned back on there.
+// Each job's card is the only on/off control for its sheets and aerial (Will, December 11, 2026: "have the
+// controls just be on where you click, not in the top left corner, and let that be the only control").
+// One turned off there stays off until turned back on there.
 const hideSheet = new Set(), hideAerial = new Set();
 const sheetAreas = SHEETS.map(s => L.latLngBounds(box(s)));
-const op = document.getElementById('op'), shOn = document.getElementById('shOn'), aeOn = document.getElementById('aeOn');
+const op = document.getElementById('op');
 function showSheets() {
   const view = map.getBounds().pad(0.5), near = map.getZoom() >= 13;
   sheetLayers.forEach((l, i) => {
-    const want = shOn.checked && !hideSheet.has(i) && near && view.intersects(sheetAreas[i]);
+    const want = !hideSheet.has(i) && near && view.intersects(sheetAreas[i]);
     if (want && !map.hasLayer(l)) l.setOpacity(op.value / 100).addTo(map);
     else if (!want && map.hasLayer(l)) l.remove();
   });
 }
 op.oninput = () => sheetLayers.forEach(l => l.setOpacity(op.value / 100));
-shOn.onchange = showSheets;
 map.on('moveend', showSheets);
 function showAerials() {
   aerialLayers.forEach((l, i) => {
-    const want = aeOn.checked && !hideAerial.has(i);
+    const want = !hideAerial.has(i);
     if (want && !map.hasLayer(l)) l.addTo(map); else if (!want && map.hasLayer(l)) l.remove();
   });
 }
-aeOn.onchange = showAerials;
 showAerials();
-// No drone aerial in or near the view: the Drone aerials box is greyed out.
-const aerialAreas = AERIALS.map(a => L.latLngBounds(box(a))), aeLbl = document.getElementById('aeLbl');
-function greyAerials() {
-  const none = !aerialAreas.some(b => map.getBounds().pad(0.5).intersects(b));
-  aeOn.disabled = none; aeLbl.classList.toggle('off', none);
-}
-map.on('moveend', greyAerials);
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 // A job's card: its links, then an on/off box for each of its plan sheets and its drone aerial.
@@ -106,12 +97,10 @@ function card(j) {
   const mine = SHEETS.map((s, i) => [s, i]).filter(([s]) => s.job === j.num);
   mine.forEach(([s, i]) => box1(mine.length > 1 ? 'Plan sheet: ' + s.name : 'Plan sheet', !hideSheet.has(i), on => {
     on ? hideSheet.delete(i) : hideSheet.add(i);
-    if (on && !shOn.checked) shOn.checked = true;
     showSheets();
   }));
   AERIALS.forEach((a, i) => { if (a.job === j.num) box1('Drone aerial ' + a.date, !hideAerial.has(i), on => {
     on ? hideAerial.delete(i) : hideAerial.add(i);
-    if (on && !aeOn.checked) aeOn.checked = true;
     showAerials();
   }); });
   return el;
