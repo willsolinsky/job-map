@@ -30,6 +30,15 @@
   .tg{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px}
   .tg input{width:20px;height:20px;margin:0}
   .lbl{cursor:pointer}
+  #zoom{position:absolute;z-index:1000;right:12px;bottom:calc(96px + env(safe-area-inset-bottom));width:52px;border-radius:26px;
+        background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;overflow:hidden}
+  #zoom button{width:52px;height:50px;border:0;background:none;font:600 30px/1 system-ui,sans-serif;color:#222;cursor:pointer;
+               touch-action:manipulation}
+  #zoom button:active{background:#e8e8e8}
+  #zoom button:disabled{color:#bbb}
+  #zbox{position:relative;width:52px;height:150px;border-top:1px solid #ddd;border-bottom:1px solid #ddd}
+  #zs{position:absolute;left:50%;top:50%;width:134px;height:32px;margin:0;transform:translate(-50%,-50%) rotate(-90deg);
+      accent-color:#0a84ff;cursor:pointer;touch-action:none}
 </style>
 </head>
 <body>
@@ -37,6 +46,11 @@
 <div id="panel">
   <b>WCL Job Map</b>
   <label>Fade <input type="range" id="op" min="0" max="100" value="90"></label>
+</div>
+<div id="zoom">
+  <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
+  <div id="zbox"><input type="range" id="zs" min="3" max="21" step="1" value="10" aria-label="Zoom"></div>
+  <button id="zout" title="Zoom out" aria-label="Zoom out">&minus;</button>
 </div>
 <button class="btn" id="me" title="Where am I">&#10148;</button>
 <div id="msg"></div>
@@ -52,6 +66,15 @@ L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/
   {maxNativeZoom:19, maxZoom:21, attribution:'Imagery &copy; Esri'}).addTo(map);
 L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Reference/World_Transportation/MapServer/tile/{z}/{y}/{x}',
   {maxNativeZoom:19, maxZoom:21, opacity:.8}).addTo(map);
+
+// ---- Zoom: + and - buttons with a slider between them (Will, December 17, 2026) ----
+map.setMinZoom(3);
+const zs = document.getElementById('zs'), zin = document.getElementById('zin'), zout = document.getElementById('zout');
+const zsync = () => { const z = Math.round(map.getZoom()); zs.value = z; zin.disabled = z >= map.getMaxZoom(); zout.disabled = z <= map.getMinZoom(); };
+zin.onclick = () => map.zoomIn();
+zout.onclick = () => map.zoomOut();
+zs.oninput = () => map.setZoom(+zs.value);
+map.on('zoomend', zsync);
 
 const box = s => [[s.s, s.w], [s.n, s.e]];
 // Tapping a sheet or an aerial opens its job, like tapping the pin.
