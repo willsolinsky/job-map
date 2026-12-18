@@ -29,8 +29,9 @@
   .tg input{width:20px;height:20px;margin:0}
   .lbl{cursor:pointer}
   /* + and - and where-am-I sit in the box under the sliders (Will, December 17, 2026: "do this too") */
-  #tools{display:flex;gap:8px;margin:8px 0 2px 52px}
-  #tools button{width:48px;height:42px;border:1px solid #ccc;border-radius:10px;background:#fff;font:600 24px/1 system-ui,sans-serif;
+  /* the three buttons share the sliders' width, so the row lines up with them (Will, December 17, 2026: "Bigger buttons") */
+  #tools{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0 2px 52px;width:260px;max-width:calc(100vw - 110px)}
+  #tools button{width:100%;height:44px;border:1px solid #ccc;border-radius:10px;background:#fff;font:600 24px/1 system-ui,sans-serif;
                 color:#222;cursor:pointer;touch-action:manipulation;display:grid;place-items:center;padding:0}
   #tools button:active{background:#e8e8e8}
   #tools button:disabled{color:#bbb}
