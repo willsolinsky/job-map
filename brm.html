@@ -18,7 +18,9 @@
   #panel b{display:block;margin-bottom:4px}
   #panel label{display:flex;align-items:center;gap:8px;margin:4px 0}
   #panel label.off{opacity:.4}
-  #panel input[type=range]{width:120px}
+  #panel label:has(input[type=range]){display:grid;grid-template-columns:44px auto}
+  /* long sliders, easy to work with a thumb (Will, December 17, 2026: "longer so its easy to control"); a phone keeps the map's right side clear */
+  #panel input[type=range]{width:260px;max-width:calc(100vw - 170px);height:28px;margin:0}
   #msg{position:absolute;z-index:1000;left:50%;transform:translateX(-50%);bottom:calc(92px + env(safe-area-inset-bottom));
        background:rgba(0,0,0,.8);color:#fff;padding:8px 12px;border-radius:10px;display:none;max-width:85%;text-align:center}
   .dot{width:18px;height:18px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 6px rgba(0,0,0,.5);box-sizing:border-box}
