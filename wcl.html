@@ -81,7 +81,15 @@ map.on('zoomend', zsync);
 
 const box = s => [[s.s, s.w], [s.n, s.e]];
 // Tapping a sheet or an aerial opens its job, like tapping the pin.
-const aerialLayers = AERIALS.map(a => L.imageOverlay(a.img, box(a), {opacity:1, interactive:true}).on('click', () => pick(a.job)));
+// One flight over two jobs (Peery and the SUD-B lift station) is recorded once for each: the same picture in the same
+// place. It is drawn once and switched off from either card, or the other job's copy stays showing underneath (Will,
+// December 23, 2026: "at peery brm job map, the aireal wont turn off"). A tap on it opens the nearest of its jobs.
+const shot = a => [a.date, a.n, a.s, a.e, a.w].join();
+const aerialOf = AERIALS.map(a => AERIALS.findIndex(b => shot(b) === shot(a)));
+const nearest = (i, at) => AERIALS.filter((b, k) => aerialOf[k] === i).map(b => b.job)
+  .map(num => [num, JOBS.find(j => j.num === num)]).map(([num, j]) => [num, j ? at.distanceTo([j.lat, j.lon]) : Infinity])
+  .sort((x, y) => x[1] - y[1])[0][0];
+const aerialLayers = AERIALS.map((a, i) => L.imageOverlay(a.img, box(a), {opacity:1, interactive:true}).on('click', e => pick(nearest(i, e.latlng))));
 // Sheets load only near the view (zoom 13 and in), so a phone never pulls every job's sheet at once.
 const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, box(s), {opacity:.9, interactive:true}).on('click', () => pick(s.job)));
 // Each job's card is the only on/off control for its sheets and aerial (Will, December 11, 2026: "have the
@@ -102,7 +110,7 @@ op.oninput = () => sheetLayers.forEach(l => l.setOpacity(op.value / 100));
 map.on('moveend', showSheets);
 function showAerials() {
   aerialLayers.forEach((l, i) => {
-    const want = !hideAerial.has(i);
+    const want = aerialOf[i] === i && !hideAerial.has(i);
     if (want && !map.hasLayer(l)) l.addTo(map); else if (!want && map.hasLayer(l)) l.remove();
   });
 }
@@ -150,8 +158,8 @@ function card(j) {
     on ? hideSheet.delete(i) : hideSheet.add(i);
     showSheets();
   }));
-  AERIALS.forEach((a, i) => { if (a.job === j.num) box1('Drone aerial ' + a.date, !hideAerial.has(i), on => {
-    on ? hideAerial.delete(i) : hideAerial.add(i);
+  AERIALS.forEach((a, i) => { if (a.job === j.num) box1('Drone aerial ' + a.date, !hideAerial.has(aerialOf[i]), on => {
+    on ? hideAerial.delete(aerialOf[i]) : hideAerial.add(aerialOf[i]);
     showAerials();
   }); });
   if (curbJobs.includes(j.num)) box1('Curb runs', !hideCurbs.has(j.num), on => {
