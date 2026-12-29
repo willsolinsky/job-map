@@ -1421,6 +1421,16 @@
  },
  {
   "co": "WCL",
+  "job": "7-2571",
+  "name": "LASP Village 4-1 & 4-2 Scope Overview",
+  "img": "sheets/WCL-7-2571-LASP-Village-4-1-4-2-Scope-Overview.webp",
+  "n": 38.7621144,
+  "s": 38.7592157,
+  "e": -121.5031011,
+  "w": -121.5083362
+ },
+ {
+  "co": "WCL",
   "job": "7-2573",
   "name": "Placer One V7 - Stage 2&3 - Paving Plan P-1 (overall)",
   "img": "sheets/WCL-7-2573-Placer-One-V7---Stage-2-3---Paving-Plan-P-1-overall.webp",
