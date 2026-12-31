@@ -23,7 +23,8 @@
   .dot{width:18px;height:18px;border-radius:50%;background:#0a84ff;border:3px solid #fff;box-shadow:0 0 6px rgba(0,0,0,.5);box-sizing:border-box}
   .cone{position:absolute;left:-21px;top:-21px;width:60px;height:60px;pointer-events:none}
   .pin{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 4px rgba(0,0,0,.6);box-sizing:border-box}
-  .lbl{background:rgba(0,0,0,.65);color:#fff;border:0;box-shadow:none;font-weight:600}
+  .lbl{background:rgba(0,0,0,.65);color:#fff;border:0;box-shadow:none;font-weight:600;padding:3px 6px;line-height:1.2}
+  .lbl small{display:block;font-size:10px;font-weight:400;opacity:.85}
   .lbl:before{display:none}
   .leaflet-popup-content a{display:inline-block;margin:6px 10px 0 0;font-weight:600}
   .tg{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:15px}
@@ -183,21 +184,52 @@ function card(j) {
   });
   return el;
 }
-// Tapping a pin, its job number or its sheet jumps to that job and opens its card.
+// Tapping a pin, its label or its sheet jumps to that job and opens its card.
 function pick(num) {
   if (location.hash.slice(1) !== encodeURIComponent(num)) history.replaceState(null, '', '#' + encodeURIComponent(num));
   go();
 }
+// The label is the job's name over its number (Will, December 31, 2026: "right now, just seeing a bunch of numbers on the map ... I don't have those
+// jobs memorized like that"): its first 18 letters (at his 14, three jobs read "Placer One Ph"), or the whole name from zoom 15 in.
+const label = (j, whole) => { const n = whole || j.name.length <= 18 ? j.name : j.name.slice(0, 18).trimEnd() + '\u2026';
+  return `${esc(n)}<small>${esc(j.num)}</small>`; };
 const markers = {};
 JOBS.forEach(j => {
   const icon = L.divIcon({className:'', html:`<div class="pin" style="background:${DATA.color}"></div>`, iconSize:[16,16], iconAnchor:[8,8]});
   const m = markers[j.num] = L.marker([j.lat, j.lon], {icon})
-    .bindTooltip(esc(j.num), {permanent:true, direction:'right', offset:[10,0], className:'lbl', interactive:true})
+    .bindTooltip(label(j), {permanent:true, direction:'right', offset:[10,0], className:'lbl', interactive:true})
     .bindPopup(() => card(j), {autoPan:false})
     .on('click', () => pick(j.num))
     .addTo(map);
   m.getTooltip().on('click', () => pick(j.num));
 });
+// Jobs side by side: each label takes the first clear side of its pin (right, left, above, below), one all on the screen if it can, the open job
+// first, then in the list's order. A label with no clear side waits until the map is zoomed in; its pin stays and still opens the job.
+const SIDES = {right:[10,0], left:[-10,0], top:[0,-8], bottom:[0,8]};
+let whole = null;
+function placeLabels() {
+  const near = map.getZoom() >= 15, view = map.getBounds().pad(0.2), here = decodeURIComponent(location.hash.slice(1));
+  if (near !== whole) { whole = near; JOBS.forEach(j => { const t = markers[j.num].getTooltip(); t.setContent(label(j, near)); t.size = null; }); }
+  const seen = JOBS.filter(j => view.contains(markers[j.num].getLatLng())).sort((a, b) => (b.num === here) - (a.num === here));
+  const scr = map.getSize(), pins = seen.map(j => map.latLngToContainerPoint(markers[j.num].getLatLng())), taken = [];
+  JOBS.forEach(j => { if (!seen.includes(j)) markers[j.num].getTooltip().getElement().style.visibility = 'hidden'; });
+  seen.forEach((j, i) => {
+    const t = markers[j.num].getTooltip(), el = t.getElement(), {x, y} = pins[i];
+    if (!t.size) t.size = [el.offsetWidth, el.offsetHeight];
+    const [w, h] = t.size;
+    const at = {right:[x + 16, y - h / 2], left:[x - 16 - w, y - h / 2], top:[x - w / 2, y - 14 - h], bottom:[x - w / 2, y + 14]};
+    const clear = ([l, u]) => !taken.some(([a, b, c, d]) => l < c && l + w > a && u < d && u + h > b)
+      && !pins.some((p, k) => k !== i && p.distanceTo(pins[i]) > 1 && p.x > Math.min(l - 8, x) && p.x < Math.max(l + w + 8, x)
+        && p.y > Math.min(u - 8, y) && p.y < Math.max(u + h + 8, y));      // nor does it reach across another job's pin
+    const sides = Object.keys(SIDES).filter(s => clear(at[s]));
+    const side = sides.find(s => at[s][0] >= 0 && at[s][1] >= 0 && at[s][0] + w <= scr.x && at[s][1] + h <= scr.y) || sides[0];
+    el.style.visibility = side ? '' : 'hidden';
+    if (!side) return;
+    const [l, u] = at[side];
+    taken.push([l, u, l + w, u + h]);
+    if (t.options.direction !== side) { t.options.direction = side; t.options.offset = L.point(SIDES[side]); t.update(); }
+  });
+}
 
 // #<job #> opens that job: its plan sheets framed when it has any, else its pin.
 function go() {
@@ -217,6 +249,8 @@ function go() {
 }
 addEventListener('hashchange', go);
 go();
+map.on('moveend', placeLabels);      // the labels are only on the map once it has opened
+placeLabels();
 
 // ---- Where am I: blue dot, accuracy ring, heading cone ----
 const msgEl = document.getElementById('msg'), meBtn = document.getElementById('me');
