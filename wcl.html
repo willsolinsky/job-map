@@ -107,7 +107,8 @@ const nearest = (i, at) => AERIALS.filter((b, k) => aerialOf[k] === i).map(b => 
   .sort((x, y) => x[1] - y[1])[0][0];
 const aerialLayers = AERIALS.map((a, i) => L.imageOverlay(a.img, box(a), {opacity:1, interactive:true}).on('click', e => pick(nearest(i, e.latlng))));
 // Sheets load only near the view (zoom 13 and in), so a phone never pulls every job's sheet at once.
-const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, box(s), {opacity:.9, interactive:true}).on('click', () => pick(s.job)));
+// zIndex 2: a sheet always lies over the drone aerial, however the job was opened (Will, December 31, 2026: "Plan on top").
+const sheetLayers = SHEETS.map(s => L.imageOverlay(s.img, box(s), {opacity:.9, interactive:true, zIndex:2}).on('click', () => pick(s.job)));
 // Each job's card is the only on/off control for its sheets and aerial (Will, December 11, 2026: "have the
 // controls just be on where you click, not in the top left corner, and let that be the only control").
 // One turned off there stays off until turned back on there.
