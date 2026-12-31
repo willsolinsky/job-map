@@ -7,10 +7,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
-  html,body{margin:0;height:100%;font:15px/1.4 -apple-system,system-ui,Segoe UI,sans-serif}
+  html,body{margin:0;height:100%;overflow:hidden;font:15px/1.4 -apple-system,system-ui,Segoe UI,sans-serif}
   #map{position:absolute;inset:0;background:#222}
   #panel{position:absolute;z-index:1000;left:10px;top:calc(10px + env(safe-area-inset-top));background:rgba(255,255,255,.95);
-         border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:calc(100% - 20px)}
+         border-radius:12px;padding:10px 12px;box-shadow:0 2px 8px rgba(0,0,0,.3);max-width:calc(100% - 20px);
+         transform-origin:0 0;transition:transform .2s,opacity .2s,visibility .2s}
   #panel b{display:block;margin-bottom:4px}
   #panel label{display:flex;align-items:center;gap:8px;margin:4px 0}
   #panel label.off{opacity:.4}
@@ -38,6 +39,16 @@
   #me{font-size:20px}
   #me.on{background:#0a84ff;border-color:#0a84ff;color:#fff}
   #zs{touch-action:none}
+  /* Touch the box's bottom-right corner and it shrinks away to a button in the top-left; touch that and it is back (Will, December 31, 2026:
+     "make this collapsible where you touch the corner and it just shrinks away"). The corner's touch area starts where the where-am-I button ends. */
+  #shut,#open{position:absolute;width:44px;height:44px;padding:0;color:#222;cursor:pointer;touch-action:manipulation;display:grid;place-items:center}
+  #shut{right:-32px;bottom:-30px;border:0;background:none}
+  #shut svg{width:18px;height:18px;padding:6px;border-radius:50%;background:#fff;box-shadow:0 1px 5px rgba(0,0,0,.45);transform:translate(-6px,-5px)}
+  #open{z-index:1000;left:10px;top:calc(10px + env(safe-area-inset-top));border:0;border-radius:12px;background:rgba(255,255,255,.95);
+        box-shadow:0 2px 8px rgba(0,0,0,.3);visibility:hidden;opacity:0;transition:opacity .2s,visibility .2s}
+  #open svg{width:22px;height:22px}
+  .small #panel{transform:scale(.13);opacity:0;visibility:hidden}
+  .small #open{visibility:visible;opacity:1}
   .run{background:rgba(0,0,0,.7);color:#fff;border:0;box-shadow:none;font-weight:600;padding:2px 6px}
   .run:before{display:none}
 </style>
@@ -53,7 +64,9 @@
     <button id="zin" title="Zoom in" aria-label="Zoom in">+</button>
     <button id="me" title="Where am I" aria-label="Where am I">&#10148;</button>
   </div>
+  <button id="shut" title="Shrink this box" aria-label="Shrink this box"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 14.5 4 4M4 11V4h7"/></svg></button>
 </div>
+<button id="open" title="Show Fade and Zoom" aria-label="Show Fade and Zoom"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 3.5 14 14M14 7v7H7"/></svg></button>
 <div id="msg"></div>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script>
@@ -78,6 +91,8 @@ zin.onclick = () => map.zoomIn();
 zout.onclick = () => map.zoomOut();
 zs.oninput = () => map.setZoom(+zs.value);
 map.on('zoomend', zsync);
+document.getElementById('shut').onclick = () => document.body.classList.add('small');
+document.getElementById('open').onclick = () => document.body.classList.remove('small');
 
 const box = s => [[s.s, s.w], [s.n, s.e]];
 // Tapping a sheet or an aerial opens its job, like tapping the pin.
